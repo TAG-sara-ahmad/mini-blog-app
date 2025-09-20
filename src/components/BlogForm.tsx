@@ -28,7 +28,7 @@ export default function BlogForm({
   }, [editingId]);
 
   const handleSave = async (
-    prevState: any,
+    _prevState: any,
     formData: FormData
   ): Promise<any> => {
     const title = formData?.get("title") as string;

@@ -1,6 +1,6 @@
 /* Using `use()` to read data (suspends while the promise resolves). We wrap API calls with cached() so multiple renders reuse the same promise. */
 
-import { use, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 
 import type { Blog, User } from "../../types";
 import { useSelector } from "react-redux";
@@ -8,7 +8,7 @@ import type { RootState } from "../redux/store";
 
 export default function AllBlogsList({ go }: { go: (r: string) => void }) {
   const { list: blogs } = useSelector((state: RootState) => state.blogs);
-  const [users, setUsers] = useState<any[]>([]);
+  const [users, _setUsers] = useState<any[]>([]);
 
   useEffect(() => {});
   const findUserName = (id: string) =>
